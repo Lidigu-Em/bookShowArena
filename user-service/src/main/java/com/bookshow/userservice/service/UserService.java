@@ -55,6 +55,7 @@ public class UserService implements UseService {
         return buildAuthResponse(savedUser);
     }
 
+
     @Override
     public AuthResponse login(LoginRequest request) {
 
@@ -65,7 +66,6 @@ public class UserService implements UseService {
                         HttpStatus.UNAUTHORIZED,
                         "Invalid email or password"
                 ));
-
         if (!passwordEncoder.matches(
                 request.password(),
                 user.getPassword()
@@ -76,9 +76,7 @@ public class UserService implements UseService {
             );
         }
         publishUserLoggedInEvent(user);
-
         log.info("User logged in successfully: {}", user.getEmail());
-
         return buildAuthResponse(user);
     }
     private void publishUserRegisteredEvent(User user) {
